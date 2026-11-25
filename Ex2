@@ -1,0 +1,101 @@
+/*
+Practical No.: 1
+Practical Title: W.A.P. to convert Fahrenheit to Celsius using the formula c=(F-32)/1.8
+
+Name: Patel Nikunj
+Institute: DDU
+Branch: IT
+Division: F2
+Roll number: IT102
+*/
+
+#include <stdio.h>
+
+int main()
+{
+    float F, C;
+
+    printf("Enter temperature in Fahrenheit: ");
+    scanf("%f", &F);
+
+    C = (F - 32) / 1.8;
+
+    printf("Temperature in Celsius = %.2f", C);
+
+    return 0;
+}
+
+
+
+
+
+
+/*
+Practical No.: 2
+Practical Title: W.A.P. to convert total days into Years, Months and Days
+
+Name: Patel Nikunj
+Institute: DDU
+Branch: IT
+Division: F2
+Roll number: IT102
+*/
+
+#include <stdio.h>
+
+int main()
+{
+    int totalDays, years, months, days;
+
+    printf("Enter total days: ");
+    scanf("%d", &totalDays);
+
+    years = totalDays / 360;
+    totalDays = totalDays % 360;
+
+    months = totalDays / 30;
+    days = totalDays % 30;
+
+    printf("Years = %d\n", years);
+    printf("Months = %d\n", months);
+    printf("Days = %d\n", days);
+
+    return 0;
+}
+
+
+
+
+
+/*
+Practical No.: 3
+Practical Title: W.A.P. to convert total seconds into Hour, Min and Seconds
+
+Name: Patel Nikunj
+Institute: DDU
+Branch: IT
+Division: F2
+Roll number: IT102
+*/
+
+#include <stdio.h>
+
+int main()
+{
+    int totalSeconds, hours, minutes, seconds;
+
+    printf("Enter total seconds: ");
+    scanf("%d", &totalSeconds);
+
+    hours = totalSeconds / 3600;
+    totalSeconds = totalSeconds % 3600;
+
+    minutes = totalSeconds / 60;
+    seconds = totalSeconds % 60;
+
+    printf("Hours = %d\n", hours);
+    printf("Minutes = %d\n", minutes);
+    printf("Seconds = %d\n", seconds);
+
+    return 0;
+}
