@@ -1,0 +1,192 @@
+/*
+Practical No.: 1
+Practical Title: Printline() which prints '=' sign 81 times in the same line.
+
+Name: Patel Nikunj
+Institute: DDU
+Branch: IT
+Division: F2
+Roll number: IT102
+*/
+
+#include <stdio.h>
+
+void Printline()
+{
+    int i;
+
+    for (i = 1; i <= 81; i++)
+    {
+        printf("=");
+    }
+}
+
+int main()
+{
+    Printline();
+
+    return 0;
+}
+
+
+
+
+
+/*
+Practical No.: 2
+Practical Title: Write a function to calculate and display the total amount, take value for principle amount p, rate of interest r and period n from user. Find out the Total_amount using the equation Total_amount = Total_amount * (1 + r) (for number of period n, initialize Total_amount with p).
+
+Name: Patel Nikunj
+Institute: DDU
+Branch: IT
+Division: F2
+Roll number: IT102
+*/
+
+#include <stdio.h>
+
+void calculateAmount(float p, float r, int n)
+{
+    int i;
+    float total_amount = p;
+
+    for (i = 1; i <= n; i++)
+    {
+        total_amount = total_amount * (1 + r);
+    }
+
+    printf("Total Amount = %.2f", total_amount);
+}
+
+int main()
+{
+    float p, r;
+    int n;
+
+    printf("Enter principal amount: ");
+    scanf("%f", &p);
+
+    printf("Enter rate of interest (in decimal): ");
+    scanf("%f", &r);
+
+    printf("Enter number of periods: ");
+    scanf("%d", &n);
+
+    calculateAmount(p, r, n);
+
+    return 0;
+}
+
+
+
+
+
+/*
+Practical No.: 3
+Practical Title: Modify program (above program) for returning total amount.
+
+Name: Patel Nikunj
+Institute: DDU
+Branch: IT
+Division: F2
+Roll number: IT102
+*/
+
+#include <stdio.h>
+
+float calculateAmount(float p, float r, int n)
+{
+    int i;
+    float total_amount = p;
+
+    for (i = 1; i <= n; i++)
+    {
+        total_amount = total_amount * (1 + r);
+    }
+
+    return total_amount;
+}
+
+int main()
+{
+    float p, r, total;
+    int n;
+
+    printf("Enter principal amount: ");
+    scanf("%f", &p);
+
+    printf("Enter rate of interest (in decimal): ");
+    scanf("%f", &r);
+
+    printf("Enter number of periods: ");
+    scanf("%d", &n);
+
+    total = calculateAmount(p, r, n);
+
+    printf("Total Amount = %.2f", total);
+
+    return 0;
+}
+
+
+
+
+
+
+/*
+Practical No.: 4
+Practical Title: Prepare calculator by using concept of function. Create separate functions for addition, subtraction, multiplication and division.
+
+Name: Patel Nikunj
+Institute: DDU
+Branch: IT
+Division: F2
+Roll number: IT102
+*/
+
+#include <stdio.h>
+
+float addition(float a, float b)
+{
+    return a + b;
+}
+
+float subtraction(float a, float b)
+{
+    return a - b;
+}
+
+float multiplication(float a, float b)
+{
+    return a * b;
+}
+
+float division(float a, float b)
+{
+    return a / b;
+}
+
+int main()
+{
+    float a, b;
+
+    printf("Enter two numbers: ");
+    scanf("%f %f", &a, &b);
+
+    printf("Addition = %.2f\n", addition(a, b));
+
+    printf("Subtraction = %.2f\n", subtraction(a, b));
+
+    printf("Multiplication = %.2f\n", multiplication(a, b));
+
+    if (b != 0)
+    {
+        printf("Division = %.2f\n", division(a, b));
+    }
+    else
+    {
+        printf("Division by zero is not possible\n");
+    }
+
+    return 0;
+}
