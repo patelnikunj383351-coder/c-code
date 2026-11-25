@@ -1,0 +1,209 @@
+/*
+Practical No.: 1
+Practical Title: Implement Exponent function using recursive logic. (exp(x,y) = x^y)
+
+Name: Patel Nikunj
+Institute: DDU
+Branch: IT
+Division: F2
+Roll number: IT102
+*/
+
+#include <stdio.h>
+
+int exp(int x, int y)
+{
+    if (y == 0)
+    {
+        return 1;
+    }
+
+    return x * exp(x, y - 1);
+}
+
+int main()
+{
+    int x, y, result;
+
+    printf("Enter base: ");
+    scanf("%d", &x);
+
+    printf("Enter exponent: ");
+    scanf("%d", &y);
+
+    result = exp(x, y);
+
+    printf("Answer = %d", result);
+
+    return 0;
+}
+
+
+
+
+
+
+/*
+Practical No.: 2
+Practical Title: Implement Sum of digits of a given number using Recursion.
+
+Name: Patel Nikunj
+Institute: DDU
+Branch: IT
+Division: F2
+Roll number: IT102
+*/
+
+#include <stdio.h>
+
+int dsum(int n)
+{
+    if (n == 0)
+    {
+        return 0;
+    }
+
+    return (n % 10) + dsum(n / 10);
+}
+
+int main()
+{
+    int n, result;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if (n < 0)
+    {
+        n = -n;
+    }
+
+    result = dsum(n);
+
+    printf("Sum of digits = %d", result);
+
+    return 0;
+}
+
+
+
+
+
+
+
+/*
+Practical No.: 3
+Practical Title: Implement sorting of n numbers in ascending order using function (pass array as argument to the function).
+
+Name: Patel Nikunj
+Institute: DDU
+Branch: IT
+Division: F2
+Roll number: IT102
+*/
+
+#include <stdio.h>
+
+void sort(int a[], int n)
+{
+    int i, j, temp;
+
+    for (i = 0; i < n - 1; i++)
+    {
+        for (j = 0; j < n - i - 1; j++)
+        {
+            if (a[j] > a[j + 1])
+            {
+                temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+            }
+        }
+    }
+}
+
+int main()
+{
+    int a[100], n, i;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter numbers:\n");
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+    }
+
+    sort(a, n);
+
+    printf("Sorted numbers in ascending order:\n");
+
+    for (i = 0; i < n; i++)
+    {
+        printf("%d ", a[i]);
+    }
+
+    return 0;
+}
+
+
+
+
+
+
+/*
+Practical No.: 4
+Practical Title: Read two strings from user. Copy last 3 characters of second string to the end of first string by passing strings to the function.
+
+Name: Patel Nikunj
+Institute: DDU
+Branch: IT
+Division: F2
+Roll number: IT102
+*/
+
+#include <stdio.h>
+#include <string.h>
+
+void copyLastThree(char str1[], char str2[])
+{
+    int len, i, start;
+
+    len = strlen(str2);
+
+    if (len >= 3)
+    {
+        start = len - 3;
+    }
+    else
+    {
+        start = 0;
+    }
+
+    for (i = start; i < len; i++)
+    {
+        str1[strlen(str1)] = str2[i];
+        str1[strlen(str1)] = '\0';
+    }
+}
+
+int main()
+{
+    char str1[200], str2[100];
+
+    printf("Enter first string: ");
+    fgets(str1, sizeof(str1), stdin);
+    str1[strcspn(str1, "\n")] = '\0';
+
+    printf("Enter second string: ");
+    fgets(str2, sizeof(str2), stdin);
+    str2[strcspn(str2, "\n")] = '\0';
+
+    copyLastThree(str1, str2);
+
+    printf("Result string = %s", str1);
+
+    return 0;
+}
