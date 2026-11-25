@@ -1,0 +1,281 @@
+/*
+Practical No.: 1
+Practical Title: Print the following patterns.
+
+Pattern 1:
+*
+* *
+* * *
+* * * *
+* * * * *
+
+Pattern 2:
+1
+1 2
+1 2 3
+1 2 3 4
+1 2 3 4 5
+
+Pattern 3:
+1
+22
+333
+4444
+55555
+
+Pattern 4:
+    *
+   ***
+  *****
+ *******
+*********
+
+Name: Patel Nikunj
+Institute: DDU
+Branch: IT
+Division: F2
+Roll number: IT102
+*/
+
+#include <stdio.h>
+
+int main()
+{
+    int i, j, space;
+
+    // Pattern 1: Star triangle
+    for (i = 1; i <= 5; i++)
+    {
+        for (j = 1; j <= i; j++)
+        {
+            printf("* ");
+        }
+        printf("\n");
+    }
+
+    printf("\n");
+
+    // Pattern 2: Number triangle
+    for (i = 1; i <= 5; i++)
+    {
+        for (j = 1; j <= i; j++)
+        {
+            printf("%d ", j);
+        }
+        printf("\n");
+    }
+
+    printf("\n");
+
+    // Pattern 3: Repeated number triangle
+    for (i = 1; i <= 5; i++)
+    {
+        for (j = 1; j <= i; j++)
+        {
+            printf("%d", i);
+        }
+        printf("\n");
+    }
+
+    printf("\n");
+
+    // Pattern 4: Star pyramid
+    for (i = 1; i <= 5; i++)
+    {
+        for (space = 1; space <= 5 - i; space++)
+        {
+            printf(" ");
+        }
+
+        for (j = 1; j <= 2 * i - 1; j++)
+        {
+            printf("*");
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+
+
+
+
+
+/*
+Practical No.: 2
+Practical Title: Compute and print the Factorial of a given number.
+
+Name: Patel Nikunj
+Institute: DDU
+Branch: IT
+Division: F2
+Roll number: IT102
+*/
+
+#include <stdio.h>
+
+int main()
+{
+    int n, i;
+    unsigned long long fact = 1;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if (n < 0)
+    {
+        printf("Factorial is not defined for negative numbers");
+    }
+    else
+    {
+        for (i = 1; i <= n; i++)
+        {
+            fact = fact * i;
+        }
+
+        printf("Factorial = %llu", fact);
+    }
+
+    return 0;
+}
+
+
+
+
+
+/*
+Practical No.: 3
+Practical Title: Compute and print the Fibonacci series.
+
+Name: Patel Nikunj
+Institute: DDU
+Branch: IT
+Division: F2
+Roll number: IT102
+*/
+
+#include <stdio.h>
+
+int main()
+{
+    int n, i;
+    int a = 0, b = 1, c;
+
+    printf("Enter number of terms: ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= n; i++)
+    {
+        printf("%d ", a);
+
+        c = a + b;
+        a = b;
+        b = c;
+    }
+
+    return 0;
+}
+
+
+
+
+
+/*
+Practical No.: 4
+Practical Title: Count Blanks, Tabs and Newlines using while and getchar.
+
+Name: Patel Nikunj
+Institute: DDU
+Branch: IT
+Division: F2
+Roll number: IT102
+*/
+
+#include <stdio.h>
+
+int main()
+{
+    int ch;
+    int blanks = 0, tabs = 0, newlines = 0;
+
+    printf("Enter text (press Ctrl+D to stop):\n");
+
+    while ((ch = getchar()) != EOF)
+    {
+        if (ch == ' ')
+        {
+            blanks++;
+        }
+        else if (ch == '\t')
+        {
+            tabs++;
+        }
+        else if (ch == '\n')
+        {
+            newlines++;
+        }
+    }
+
+    printf("Blanks = %d\n", blanks);
+    printf("Tabs = %d\n", tabs);
+    printf("Newlines = %d\n", newlines);
+
+    return 0;
+}
+
+
+
+
+
+/*
+Practical No.: 5
+Practical Title: Check whether the input number is prime or not.
+
+Name: Patel Nikunj
+Institute: DDU
+Branch: IT
+Division: F2
+Roll number: IT102
+*/
+
+#include <stdio.h>
+
+int main()
+{
+    int n, i, flag = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if (n <= 1)
+    {
+        flag = 1;
+    }
+    else
+    {
+        i = 2;
+
+        while (i <= n / 2)
+        {
+            if (n % i == 0)
+            {
+                flag = 1;
+                break;
+            }
+
+            i++;
+        }
+    }
+
+    if (flag == 0)
+    {
+        printf("Number is Prime");
+    }
+    else
+    {
+        printf("Number is not Prime");
+    }
+
+    return 0;
+}
