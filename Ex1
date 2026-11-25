@@ -1,3 +1,14 @@
+/*
+Practical No.: 1
+Practical Title: Overview of C & GCC Compiler
+
+Name: Patel Nikunj
+Institute: DDU
+Branch: IT
+Division: F2
+Roll number: IT102
+*/
+
 #include <stdio.h>
 
 int main()
@@ -5,3 +16,7 @@ int main()
     printf("Hello World");
     return 0;
 }
+
+
+
+
