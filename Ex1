@@ -1,6 +1,6 @@
 /*
-Practical No.: 1
-Practical Title: Overview of C & GCC Compiler
+Practical No.: 2
+Practical Title: w.a.p to display a "hello world" message.
 
 Name: Patel Nikunj
 Institute: DDU
@@ -17,6 +17,32 @@ int main()
     return 0;
 }
 
+
+
+
+
+
+
+/*
+Practical No.: 3
+Practical Title: W.A.P. to demonstrate the use of \n and \t escape sequences.
+
+Name: Patel Nikunj
+Institute: DDU
+Branch: IT
+Division: F2
+Roll number: IT102
+*/
+
+#include <stdio.h>
+
+int main()
+{
+    printf("Hello\nWorld");
+    printf("\n");
+    printf("Name\tNikunj");
+    return 0;
+}
 
 
 
