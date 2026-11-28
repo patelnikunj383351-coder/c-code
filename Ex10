@@ -1,0 +1,132 @@
+
+/*
+Practical No.: 1
+Practical Title: Read and display the members of Union (Take book details-ISBN no, Title, Price)
+
+Name: Patel Nikunj
+Institute: DDU
+Branch: IT
+Division: F2
+Roll number: IT102
+*/
+
+#include <stdio.h>
+
+union Book
+{
+    int isbn;
+    char title[50];
+    float price;
+};
+
+int main()
+{
+    union Book b;
+
+    printf("Enter ISBN number: ");
+    scanf("%d", &b.isbn);
+    printf("ISBN Number = %d\n", b.isbn);
+
+    printf("\nEnter book title: ");
+    scanf("%49s", b.title);
+    printf("Book Title = %s\n", b.title);
+
+    printf("\nEnter book price: ");
+    scanf("%f", &b.price);
+    printf("Book Price = %.2f\n", b.price);
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+/*
+Practical No.: 2
+Practical Title: Store information of 10 persons. Information includes name and age. But criteria is for the child (age<=18) display age in form of full birth date (dd-mm-yyyy), for an adult the age should be in years only (Current year-Birth year), while for aged person (age>60) display message "old person".
+
+Name: Patel Nikunj
+Institute: DDU
+Branch: IT
+Division: F2
+Roll number: IT102
+*/
+
+#include <stdio.h>
+#include <time.h>
+
+struct Date
+{
+    int day;
+    int month;
+    int year;
+};
+
+union Info
+{
+    struct Date dob;
+    int age;
+    char message[20];
+};
+
+struct Person
+{
+    char name[50];
+    union Info info;
+};
+
+int main()
+{
+    struct Person p[10];
+    struct Date d;
+    int i, age, currentYear;
+
+    time_t t = time(NULL);
+    struct tm *today = localtime(&t);
+
+    currentYear = today->tm_year + 1900;
+
+    for (i = 0; i < 10; i++)
+    {
+        printf("\nEnter person name: ");
+        scanf("%49s", p[i].name);
+
+        printf("Enter date of birth (dd mm yyyy): ");
+        scanf("%d%d%d", &d.day, &d.month, &d.year);
+
+        age = currentYear - d.year;
+
+        printf("\nName: %s\n", p[i].name);
+
+        if (age <= 18)
+        {
+            p[i].info.dob = d;
+
+            printf("Date of Birth: %02d-%02d-%04d\n",
+                   p[i].info.dob.day,
+                   p[i].info.dob.month,
+                   p[i].info.dob.year);
+        }
+        else if (age > 60)
+        {
+            p[i].info.age = age;
+
+            printf("Old person\n");
+        }
+        else
+        {
+            p[i].info.age = age;
+
+            printf("Age: %d years\n", p[i].info.age);
+        }
+    }
+
+    return 0;
+}
+
+
